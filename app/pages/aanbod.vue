@@ -5,6 +5,34 @@ import {
   is60PlusAtEndOfThisYearDiscount,
   secondSportDiscount,
 } from "#shared/data/inschrijving";
+import { formatFee, getGroupFee, getRegistrationMonth } from "#shared/utils/inschrijving-pricing";
+
+const now = useNow({ interval: 60_000 });
+const registrationMonth = computed(() => getRegistrationMonth(now.value));
+
+const feeCategories = [
+  {
+    label: "Jeugd",
+    groups: [
+      { label: "Turnen kleuters", group: "Turnen - 1ste kleuterklas" },
+      { label: "Turnen 1ste, 2de en 3de leerjaar", group: "Turnen - 1ste, 2de en 3de leerjaar" },
+      { label: "Turnen vanaf het 4de leerjaar", group: "Turnen - vanaf het 4de leerjaar" },
+      { label: "Trampoline", group: "Trampoline" },
+    ],
+  },
+  {
+    label: "Volwassenen",
+    groups: [
+      { label: "BBB", group: "BBB" },
+      { label: "Callanetics", group: "Callanetics" },
+      { label: "Net-voetbal", group: "Net-voetbal" },
+    ],
+  },
+];
+
+function feeFor(group: string, month: number | null = registrationMonth.value) {
+  return formatFee(getGroupFee(group, month));
+}
 
 const breakpoints = useBreakpoints(breakpointsTailwind);
 </script>
@@ -91,7 +119,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
                     <div class="flex flex-wrap gap-4">
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld</div>
-                        <div class="font-semibold py-1">&euro; 85 per jaar</div>
+                        <div class="font-semibold py-1">&euro; {{ feeFor('Turnen - 1ste kleuterklas') }} per seizoen</div>
                       </div>
                     </div>
                     <div class="flex flex-col md:flex-row gap-4">
@@ -202,11 +230,11 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
                     <div class="flex flex-wrap gap-4">
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld 1ste, 2de en 3de leerjaar</div>
-                        <div class="font-semibold py-1"><span>&euro; 85 per jaar</span></div>
+                        <div class="font-semibold py-1"><span>&euro; {{ feeFor('Turnen - 1ste, 2de en 3de leerjaar') }} per seizoen</span></div>
                       </div>
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld vanaf het 4de leerjaar</div>
-                        <div class="font-semibold py-1"><span>&euro; 95 per jaar</span></div>
+                        <div class="font-semibold py-1"><span>&euro; {{ feeFor('Turnen - vanaf het 4de leerjaar') }} per seizoen</span></div>
                       </div>
                     </div>
                     <div class="flex flex-col md:flex-row gap-4">
@@ -332,7 +360,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
                     <div class="flex flex-wrap gap-4">
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld</div>
-                        <div class="font-semibold py-1">&euro; 95 per jaar</div>
+                        <div class="font-semibold py-1">&euro; {{ feeFor('Turnen - vanaf het 4de leerjaar') }} per seizoen</div>
                       </div>
                     </div>
                     <div class="w-full overflow-x-auto">
@@ -432,7 +460,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
                     <div class="flex flex-wrap gap-4">
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld</div>
-                        <div class="font-semibold py-1">&euro; 95 per jaar</div>
+                        <div class="font-semibold py-1">&euro; {{ feeFor('Trampoline') }} per seizoen</div>
                       </div>
                     </div>
                     <div class="w-full overflow-x-auto">
@@ -516,7 +544,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
                     <div class="flex flex-wrap gap-4">
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld</div>
-                        <div class="font-semibold py-1">&euro; 105 per jaar</div>
+                        <div class="font-semibold py-1">&euro; {{ feeFor('BBB') }} per seizoen</div>
                       </div>
                     </div>
                     <div class="w-full overflow-x-auto">
@@ -625,7 +653,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
                     <div class="flex flex-wrap gap-4">
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld</div>
-                        <div class="font-semibold py-1">&euro; 105 per jaar</div>
+                        <div class="font-semibold py-1">&euro; {{ feeFor('Callanetics') }} per seizoen</div>
                       </div>
                     </div>
                     <div class="w-full overflow-x-auto">
@@ -709,7 +737,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
                     <div class="flex flex-wrap gap-4">
                       <div class="flex flex-col">
                         <div class="text-sm">Lidgeld</div>
-                        <div class="font-semibold py-1">&euro; 105 per jaar</div>
+                        <div class="font-semibold py-1">&euro; {{ feeFor('Net-voetbal') }} per seizoen</div>
                       </div>
                     </div>
                     <div class="w-full overflow-x-auto">
@@ -763,43 +791,26 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
     <section id="lidgelden" class="w-full bg-secondary py-16">
       <motion-reveal class="max-w-6xl mx-auto flex flex-col gap-8 px-8">
         <h2 class="text-left text-white">Lidgelden</h2>
+        <p class="text-white">Deze bedragen gelden bij inschrijving deze maand. Van januari tot en met juni daalt het lidgeld elke maand.</p>
         <div class="w-full overflow-x-auto">
           <table class="w-full lidgelden-table">
             <tbody>
-              <tr class="group-header">
-                <td colspan="2">Jeugd</td>
-              </tr>
-              <tr>
-                <td>Turnen kleuters</td>
-                <td>&euro; 85 per jaar</td>
-              </tr>
-              <tr>
-                <td>Turnen 1ste, 2de en 3de leerjaar</td>
-                <td>&euro; 85 per jaar</td>
-              </tr>
-              <tr>
-                <td>Turnen vanaf het 4de leerjaar</td>
-                <td>&euro; 95 per jaar</td>
-              </tr>
-              <tr>
-                <td>Trampoline</td>
-                <td>&euro; 95 per jaar</td>
-              </tr>
-              <tr class="group-header">
-                <td colspan="2">Volwassenen</td>
-              </tr>
-              <tr>
-                <td>BBB</td>
-                <td>&euro; 105 per jaar</td>
-              </tr>
-              <tr>
-                <td>Callanetics</td>
-                <td>&euro; 105 per jaar</td>
-              </tr>
-              <tr>
-                <td>Net-voetbal</td>
-                <td>&euro; 105 per jaar</td>
-              </tr>
+              <template v-for="category in feeCategories" :key="category.label">
+                <tr class="group-header">
+                  <td colspan="2">{{ category.label }}</td>
+                </tr>
+                <tr v-for="{ label, group } in category.groups" :key="group">
+                  <td>{{ label }}</td>
+                  <td>
+                    <template v-if="feeFor(group) !== feeFor(group, null)">
+                      <span class="sr-only">Volledig lidgeld:</span>
+                      <s class="mr-1 whitespace-nowrap">&euro; {{ feeFor(group, null) }}</s>
+                      <span class="whitespace-nowrap">&euro; {{ feeFor(group) }}</span> voor het resterende seizoen
+                    </template>
+                    <template v-else>&euro; {{ feeFor(group) }} per seizoen</template>
+                  </td>
+                </tr>
+              </template>
             </tbody>
           </table>
         </div>
@@ -868,7 +879,11 @@ table.lidgelden-table {
       @apply bg-transparent border-b-1 border-b-white/25 even:border-b-white/25;
 
       td {
-        @apply text-left text-nowrap text-white p-2 sm:p-3;
+        @apply text-left text-white p-2 sm:p-3;
+
+        &:last-child {
+          @apply whitespace-normal;
+        }
       }
 
       &:last-child {
