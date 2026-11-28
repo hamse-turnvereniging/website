@@ -1,5 +1,6 @@
-import { familyMemberDiscount, groupPrice, is60PlusAtEndOfThisYearDiscount, secondSportDiscount } from "#shared/data/inschrijving";
-import { Schema } from "#shared/schemas/inschrijving";
+import { familyMemberDiscount, is60PlusAtEndOfThisYearDiscount, secondSportDiscount } from "#shared/data/inschrijving";
+import { calculateInschrijvingAmount, formatFee, getRegistrationMonth } from "#shared/utils/inschrijving-pricing";
+import { type Schema } from "#shared/schemas/inschrijving";
 import emailTemplate from "~~/server/assets/templates/email/inschrijving";
 
 export default defineEventHandler(async (event) => {
@@ -120,19 +121,13 @@ export default defineEventHandler(async (event) => {
   }
 
   const subject = `Bevestiging inschrijving - ${input.firstName} ${input.lastName} (${input.group} - Sporthal ${input.location})`;
-  const amount = input.group && groupPrice[input.group];
-  let discount = 0;
-  discount += input.is60PlusAtEndOfThisYear ? is60PlusAtEndOfThisYearDiscount : 0;
-  discount += input.familyMember.check ? familyMemberDiscount : 0;
-  discount += input.secondSportCheck ? secondSportDiscount : 0;
-  const discountedAmount = amount && discount ? amount - discount : null;
+  const pricing = calculateInschrijvingAmount(input, getRegistrationMonth(new Date()));
 
   return emailTemplate({
     ...input,
     subject,
-    amount,
-    discount,
-    discountedAmount,
+    amount: formatFee(pricing.amount),
+    discountedAmount: formatFee(pricing.discountedAmount),
     is60PlusAtEndOfThisYearDiscount,
     familyMemberDiscount,
     secondSportDiscount

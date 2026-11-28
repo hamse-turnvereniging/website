@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import { familyMemberDiscount, genders, groupPrice, is60PlusAtEndOfThisYearDiscount, locationGroups, secondSportDiscount } from "#shared/data/inschrijving";
+import { familyMemberDiscount, genders, is60PlusAtEndOfThisYearDiscount, locationGroups, secondSportDiscount } from "#shared/data/inschrijving";
 import { schema, initialState, type Schema } from "#shared/schemas/inschrijving";
+import { calculateInschrijvingAmount, formatFee, getRegistrationMonth } from "#shared/utils/inschrijving-pricing";
 import { buildInschrijvingQrCode } from "#shared/utils/inschrijving-qr-code";
 import { isRegistrationFormVisible } from "#shared/utils/registration-visibility";
 import type { FormErrorEvent, FormSubmitEvent, SelectItem } from "@nuxt/ui";
@@ -120,36 +121,15 @@ watch(is60PlusAtEndOfThisYear, (value) => {
   state.value.is60PlusAtEndOfThisYear = !!value;
 });
 
-const amount = computed(() => state.value.group && groupPrice[state.value.group]);
-
-const discount = computed(() => {
-  let discountAmount = 0;
-
-  if (state.value.is60PlusAtEndOfThisYear) {
-    discountAmount += is60PlusAtEndOfThisYearDiscount;
-  }
-
-  if (state.value.familyMember.check) {
-    discountAmount += familyMemberDiscount;
-  }
-
-  if (state.value.secondSportCheck) {
-    discountAmount += secondSportDiscount;
-  }
-
-  return discountAmount;
-});
-
-const discountedAmount = computed(() =>
-  amount.value && discount.value ? amount.value - discount.value : null
-);
-
+const now = useNow({ interval: 60_000 });
+const registrationMonth = computed(() => getRegistrationMonth(now.value));
+const pricing = computed(() => calculateInschrijvingAmount(state.value, registrationMonth.value));
 const qrCode = computed(() =>
-  amount.value && state.value.firstName && state.value.lastName
+  pricing.value.amount && state.value.firstName && state.value.lastName
     ? buildInschrijvingQrCode({
         firstName: state.value.firstName,
         lastName: state.value.lastName,
-        amount: discountedAmount.value ?? amount.value,
+        amount: pricing.value.discountedAmount ?? pricing.value.amount,
       })
     : null
 );
@@ -181,10 +161,28 @@ function markAsPaid(id: string) {
 const toast = useToast();
 
 async function onSubmit(event: FormSubmitEvent<Schema>) {
-  const success = await submit(() => $fetch("/api/inschrijven", {
-    method: "POST",
-    body: event.data,
-  }));
+  const input = event.data;
+  const success = await submit(async () => {
+    const response = await $fetch("/api/inschrijven", { method: "POST", body: input });
+    if ("pricing" in response && response.pricing?.amount) {
+      const { amount, discount, discountedAmount } = response.pricing;
+      pendingPayments.value.push({
+        id: crypto.randomUUID(),
+        firstName: input.firstName,
+        lastName: input.lastName,
+        group: input.group ?? "",
+        amount,
+        discount,
+        discountedAmount,
+        is60PlusAtEndOfThisYear: input.is60PlusAtEndOfThisYear,
+        familyMemberCheck: input.familyMember.check,
+        secondSportCheck: input.secondSportCheck,
+        qrCode: buildInschrijvingQrCode({ ...input, amount: discountedAmount ?? amount }),
+        createdAt: response.createdAt,
+      });
+    }
+    return response;
+  });
 
   const errorToast: Partial<Toast> = {
     title: "Mislukt!",
@@ -199,23 +197,6 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     toast.add(errorToast);
 
     return;
-  }
-
-  if (amount.value) {
-    pendingPayments.value.push({
-      id: crypto.randomUUID(),
-      firstName: state.value.firstName,
-      lastName: state.value.lastName,
-      group: state.value.group ?? "",
-      amount: amount.value,
-      discount: discount.value,
-      discountedAmount: discountedAmount.value,
-      is60PlusAtEndOfThisYear: !!state.value.is60PlusAtEndOfThisYear,
-      familyMemberCheck: !!state.value.familyMember.check,
-      secondSportCheck: !!state.value.secondSportCheck,
-      qrCode: qrCode.value ?? "",
-      createdAt: new Date().toISOString(),
-    });
   }
 
   resetForm(false);
@@ -616,16 +597,16 @@ async function onError(event: FormErrorEvent) {
                 <div class="text-sm">Rekeningnummer</div>
                 <div class="font-semibold py-1">BE69 0682 0939 9078</div>
               </div>
-              <div v-if="amount" class="flex flex-col">
+              <div v-if="pricing.amount" class="flex flex-col">
                 <div class="text-sm">Bedrag</div>
                 <div class="font-semibold py-1">
-                  <span v-if="discount">
-                    <span class="font-normal line-through mr-1">&euro; {{ amount }}</span> &euro; {{ discountedAmount }}
+                  <span v-if="pricing.discount">
+                    <span class="font-normal line-through mr-1">&euro; {{ formatFee(pricing.amount) }}</span> &euro; {{ formatFee(pricing.discountedAmount) }}
                     <span v-if="is60PlusAtEndOfThisYear">&nbsp;({{ is60PlusAtEndOfThisYearDiscount }} euro korting voor 60-plussers)</span>
                     <span v-if="state.familyMember.check">&nbsp;({{ familyMemberDiscount }} euro korting via gezinslid)</span>
                     <span v-if="state.secondSportCheck">&nbsp;({{ secondSportDiscount }} euro korting via 2de sport)</span>
                   </span>
-                  <span v-else>&euro; {{ amount }}</span>
+                  <span v-else>&euro; {{ formatFee(pricing.amount) }}</span>
                 </div>
               </div>
               <div class="flex flex-col">
@@ -646,16 +627,16 @@ async function onError(event: FormErrorEvent) {
                   <td class="text-sm" width="160px">Rekeningnummer</td>
                   <td class="font-semibold py-1">BE69 0682 0939 9078</td>
                 </tr>
-                <tr v-if="amount">
+                <tr v-if="pricing.amount">
                   <td class="text-sm">Bedrag</td>
                   <td class="font-semibold py-1">
-                    <span v-if="discount">
-                      <span class="font-normal line-through mr-1">&euro; {{ amount }}</span> &euro; {{ discountedAmount }}
+                    <span v-if="pricing.discount">
+                      <span class="font-normal line-through mr-1">&euro; {{ formatFee(pricing.amount) }}</span> &euro; {{ formatFee(pricing.discountedAmount) }}
                       <span v-if="is60PlusAtEndOfThisYear">&nbsp;({{ is60PlusAtEndOfThisYearDiscount }} euro korting voor 60-plussers)</span>
                       <span v-if="state.familyMember.check">&nbsp;({{ familyMemberDiscount }} euro korting via gezinslid)</span>
                       <span v-if="state.secondSportCheck">&nbsp;({{ secondSportDiscount }} euro korting via 2de sport)</span>
                     </span>
-                    <span v-else>&euro; {{ amount }}</span>
+                    <span v-else>&euro; {{ formatFee(pricing.amount) }}</span>
                   </td>
                 </tr>
                 <tr>
@@ -835,8 +816,8 @@ async function onError(event: FormErrorEvent) {
               <td class="text-sm">Bedrag</td>
               <td class="font-semibold py-1">
                 <span v-if="payment.discount">
-                  <span class="font-normal line-through mr-1">&euro; {{ payment.amount }}</span>
-                  &euro; {{ payment.discountedAmount }}
+                  <span class="font-normal line-through mr-1">&euro; {{ formatFee(payment.amount) }}</span>
+                  &euro; {{ formatFee(payment.discountedAmount) }}
                   <span v-if="payment.is60PlusAtEndOfThisYear">
                     &nbsp;({{ is60PlusAtEndOfThisYearDiscount }} euro korting voor 60-plussers)
                   </span>
@@ -847,7 +828,7 @@ async function onError(event: FormErrorEvent) {
                     &nbsp;({{ secondSportDiscount }} euro korting via 2de sport)
                   </span>
                 </span>
-                <span v-else>&euro; {{ payment.amount }}</span>
+                <span v-else>&euro; {{ formatFee(payment.amount) }}</span>
               </td>
             </tr>
             <tr>

@@ -3,7 +3,7 @@ import * as v from "valibot";
 import emailTemplate from "~~/server/assets/templates/email/inschrijving";
 import { familyMemberDiscount, is60PlusAtEndOfThisYearDiscount, secondSportDiscount } from "#shared/data/inschrijving";
 import { schema } from "#shared/schemas/inschrijving";
-import { calculateInschrijvingAmount } from "#shared/utils/inschrijving-pricing";
+import { calculateInschrijvingAmount, formatFee, getRegistrationMonth } from "#shared/utils/inschrijving-pricing";
 import { inschrijvingen } from "hub:db:schema";
 
 export default defineEventHandler(async (event) => {
@@ -20,12 +20,15 @@ export default defineEventHandler(async (event) => {
   const input = validationResult.output;
   const publicId = crypto.randomUUID();
 
+  const createdAt = new Date();
+  const pricing = calculateInschrijvingAmount(input, getRegistrationMonth(createdAt));
+
   try {
     // Save to database
     await db.insert(inschrijvingen).values({
       publicId,
-      data: JSON.stringify(input),
-      createdAt: new Date(),
+      data: JSON.stringify({ ...input, paymentAmount: pricing.discountedAmount ?? pricing.amount }),
+      createdAt,
     });
 
     // Send email
@@ -67,17 +70,15 @@ export default defineEventHandler(async (event) => {
     }
 
     const subject = `Bevestiging inschrijving - ${input.firstName} ${input.lastName} (${input.group} - Sporthal ${input.location})`;
-    const { amount, discount, discountedAmount } = calculateInschrijvingAmount(input);
-    const qrCodeImageUrl = amount
+    const qrCodeImageUrl = pricing.amount
       ? `https://www.hamseturnvereniging.be/api/inschrijven/${publicId}/qr-code.png`
       : null;
 
     const htmlContent = emailTemplate({
       ...input,
       subject,
-      amount,
-      discount,
-      discountedAmount,
+      amount: formatFee(pricing.amount),
+      discountedAmount: formatFee(pricing.discountedAmount),
       is60PlusAtEndOfThisYearDiscount,
       familyMemberDiscount,
       secondSportDiscount,
@@ -120,6 +121,8 @@ export default defineEventHandler(async (event) => {
   return {
     error: null,
     success: true,
+    pricing,
+    createdAt: createdAt.toISOString(),
     validationErrors: null,
   };
 });

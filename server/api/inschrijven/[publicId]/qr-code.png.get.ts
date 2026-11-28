@@ -28,12 +28,18 @@ export default defineEventHandler(async (event) => {
     firstName: string;
     lastName: string;
     group?: string;
+    paymentAmount?: number | null;
     is60PlusAtEndOfThisYear: boolean;
     familyMember: { check: boolean };
     secondSportCheck: boolean;
   };
 
-  const { amount, discountedAmount } = calculateInschrijvingAmount(input);
+  let amount = input.paymentAmount;
+  if (amount === undefined) {
+    // Registrations saved before monthly pricing were charged the full-season rate.
+    const legacyPricing = calculateInschrijvingAmount(input, null);
+    amount = legacyPricing.discountedAmount ?? legacyPricing.amount;
+  }
 
   if (!amount) {
     throw createError({ statusCode: 404, statusMessage: "Geen betaalgegevens voor deze inschrijving" });
@@ -42,7 +48,7 @@ export default defineEventHandler(async (event) => {
   const qrCodeText = buildInschrijvingQrCode({
     firstName: input.firstName,
     lastName: input.lastName,
-    amount: discountedAmount ?? amount,
+    amount,
   });
   const png = await generate(qrCodeText, "png", { scale: 6, margin: 2 });
 
