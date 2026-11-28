@@ -55,7 +55,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
             toestellen zoals de brug, balk, trampoline, ringen,...
           </p>
           <p>
-            Elk toestel vraagt om specifieke vaardigheden die op een speelse en veilige manier
+            Elk toestel vraagt om specifieke vaardigheden die op een <span class="font-semibold">speelse en veilige manier</span>
             worden aangeleerd en ontwikkeld.
           </p>
         </div>
@@ -88,7 +88,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
           <h3>Kleuters</h3>
           <p>
             Op een speelse manier maken kleuters kennis met de basisvaardigheden van turnen. We
-            werken aan motoriek, coördinatie en plezier in bewegen, met aangepaste toestellen en
+            werken aan motoriek, coördinatie en <span class="font-semibold">plezier in bewegen</span>, met aangepaste toestellen en
             oefeningen.
           </p>
           <div class="py-2 flex sm:block">
@@ -198,7 +198,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
         <div class="flex flex-1 flex-col gap-4">
           <h3>Lagere school</h3>
           <p>
-            Hier leggen we de focus op het verder ontwikkelen van turnvaardigheden. De kinderen
+            Hier leggen we de focus op het verder ontwikkelen van <span class="font-semibold">turnvaardigheden</span>. De kinderen
             leren technieken aan op de turntoestellen, steeds met aandacht voor een goede houding,
             controle en veiligheid.
           </p>
@@ -397,7 +397,7 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
         </div>
       </div> -->
       <motion-reveal as="p" class="text-center text-xl">
-        Toestelturnen is een sport voor iedereen: jongens en meisjes, beginners en gevorderden.
+        Toestelturnen is een sport voor iedereen: jongens en meisjes, <span class="font-semibold">beginners en gevorderden</span>.
         Onder begeleiding van onze lesgevers turnen we in een veilige en stimulerende omgeving.
       </motion-reveal>
     </section>
@@ -420,9 +420,9 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
             sprongen tot indrukwekkende bewegingen in de lucht.
           </p>
           <p>
-            Bij ons kunnen kinderen vanaf het 1ste leerjaar starten met trampolinespringen. We
+            Bij ons kunnen kinderen <span class="font-semibold">vanaf het 1ste leerjaar</span> starten met trampolinespringen. We
             bouwen rustig op, met aandacht voor een goede lichaamshouding, sprongcontrole en vooral
-            veiligheid. Iedereen werkt op zijn of haar eigen tempo en niveau, onder begeleiding van
+            veiligheid. Iedereen werkt op zijn of haar <span class="font-semibold">eigen tempo en niveau</span>, onder begeleiding van
             enthousiaste en ervaren trainers.
           </p>
           <p>
@@ -506,13 +506,13 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
         <div class="flex flex-1 flex-col gap-4">
           <h2>BBB</h2>
           <p>
-            BBB staat voor Billen, Buik, en Borst - een leuke en effectieve groepsles die focust op
+            BBB staat voor <span class="font-semibold">Billen, Buik, en Borst</span> - een leuke en effectieve groepsles die focust op
             het versterken en verstevigen van deze drie zones. Tijdens de les werken we aan
             spierversterking, vetverbranding en een betere lichaamshouding, op motiverende muziek en
             in een energieke groepssfeer.
           </p>
           <p>
-            De lessen zijn laagdrempelig en geschikt voor alle leeftijden en niveaus. Of je nu net
+            De lessen zijn laagdrempelig en geschikt voor <span class="font-semibold">alle leeftijden en niveaus</span>. Of je nu net
             begint met sporten of je conditie en kracht verder wil opbouwen: bij BBB kan je op je
             eigen tempo meedoen.
           </p>
@@ -611,14 +611,14 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
           <h2>Callanetics</h2>
           <p>
             Callanetics is een rustige maar intensieve vorm van spierversterking die focust op diepe
-            spieren, vooral in de buik, billen, benen en rug. Door kleine, gecontroleerde bewegingen
+            spieren, vooral in de buik, billen, benen en rug. Door <span class="font-semibold">kleine, gecontroleerde bewegingen</span>
             werk je aan kracht, lenigheid en een betere lichaamshouding - zonder schokken of impact
             op je gewrichten.
           </p>
           <p>
             Deze trainingsmethode is ideaal voor wie op een veilige en doeltreffende manier aan zijn
             lichaam wil werken. De oefeningen lijken misschien eenvoudig, maar ze zijn bijzonder
-            effectief - al na een paar lessen merk je verschil in spierspanning en soepelheid.
+            effectief - al na een paar lessen merk je verschil in <span class="font-semibold">spierspanning en soepelheid</span>.
           </p>
           <p>
             Callanetics is geschikt voor alle leeftijden, ook voor mensen met rug- of
@@ -699,14 +699,14 @@ const breakpoints = useBreakpoints(breakpointsTailwind);
         <div class="flex flex-1 flex-col gap-4">
           <h2>Net-voetbal</h2>
           <p>
-            Net-voetbal is een dynamische en leuke sport die het beste van voetbal en volleybal
+            Net-voetbal is een dynamische en leuke sport die het beste van <span class="font-semibold">voetbal en volleybal</span>
             combineert. Twee teams staan tegenover elkaar met een net ertussen en proberen de bal
             met maximum drie contacten terug over het net te spelen - zonder handen, dus met de
             voeten, benen, hoofd of borst.
           </p>
           <p>
             Deze sport vraagt snelheid, techniek, precisie en een goede teamgeest. Het is een
-            uitstekende manier om je balcontrole en reactievermogen te verbeteren, terwijl je ook
+            uitstekende manier om je <span class="font-semibold">balcontrole en reactievermogen</span> te verbeteren, terwijl je ook
             stevig aan je conditie werkt.
           </p>
           <div class="py-2 flex sm:block">
