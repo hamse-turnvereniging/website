@@ -46,6 +46,7 @@
             <nuxt-link href="https://www.gymfed.be/privacy" :external="true" target="_blank"
               >Privacyverklaring</nuxt-link
             >
+            <analytics-consent />
           </nav>
           <nuxt-link href="https://www.gymfed.be" :external="true" target="_blank">
             <img
