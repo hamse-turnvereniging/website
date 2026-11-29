@@ -10,6 +10,12 @@ import {
 import type { FormErrorEvent, FormSubmitEvent } from "@nuxt/ui";
 import type { Toast } from "@nuxt/ui/runtime/composables/useToast.js";
 import { startOfDay, startOfToday } from "date-fns";
+
+useSeoMeta({
+  title: "Eetdag 2026 in Oostham",
+  description: "De jaarlijkse eetdag van de Hamse Turnvereniging vond op 1 maart 2026 plaats in het Kristoffelheem in Oostham. Met deze eetdag steunden de deelnemers de club.",
+});
+
 const showForm = computed(() => startOfToday() <= startOfDay(new Date("2026-02-25")));
 
 const { submitted, isSubmitting, submit, startAgain } = useFormSubmission();

@@ -1,3 +1,10 @@
+<script lang="ts" setup>
+useSeoMeta({
+  title: "Clubreglement voor leden en ouders",
+  description: "Lees de afspraken van de Hamse Turnvereniging over sportkleding, veiligheid in de sporthal, lidgeld en de verzekering via Gymfed.",
+});
+</script>
+
 <!-- eslint-disable vue/no-multiple-template-root -->
 <template>
   <section id="banner">

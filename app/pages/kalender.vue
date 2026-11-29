@@ -3,6 +3,11 @@ import { ref } from "vue";
 import type { AccordionItem } from "@nuxt/ui";
 import { addDays, startOfToday } from "date-fns";
 
+useSeoMeta({
+  title: "Clubkalender en activiteiten",
+  description: "Wanneer is er kijkles, een clubuitstap of turnfeest? Bekijk de datums en praktische afspraken voor de activiteiten van de Hamse Turnvereniging.",
+});
+
 const items = ref<AccordionItem[]>([]);
 
 const { data: calendar } = await useAsyncData("calendar", () =>

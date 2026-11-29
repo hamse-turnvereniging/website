@@ -7,6 +7,11 @@ import {
 } from "#shared/data/inschrijving";
 import { formatFee, getGroupFee, getRegistrationMonth } from "#shared/utils/inschrijving-pricing";
 
+useSeoMeta({
+  title: "Sportaanbod, lesuren en lidgeld",
+  description: "Bekijk de lesuren, sporthallen en lidgelden voor kleuterturnen, toestelturnen, trampoline, BBB, callanetics en net-voetbal in Tessenderlo-Ham.",
+});
+
 const now = useNow({ interval: 60_000 });
 const registrationMonth = computed(() => getRegistrationMonth(now.value));
 

@@ -1,5 +1,12 @@
+const clubName = "Hamse Turnvereniging";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  app: {
+    head: {
+      titleTemplate: "%siteName | %s",
+    },
+  },
   compatibilityDate: "2026-02-01",
   css: ["~/assets/css/main.css"],
   experimental: {
@@ -50,6 +57,13 @@ export default defineNuxtConfig({
       external: ["handlebars-helpers"],
     },
   },
+  routeRules: {
+    // These forms cover past editions. Reopen indexing when publishing a new edition.
+    "/eetdag": { robots: false },
+    "/paaskamp": { robots: false },
+    "/uitstap": { robots: false },
+    "/wafels": { robots: false },
+  },
   runtimeConfig: {
     public: {
       // Free GPLv3 key requested from contact@lightgalleryjs.com; falls back to
@@ -58,9 +72,24 @@ export default defineNuxtConfig({
     },
   },
   site: {
-    defaultLocale: "nl",
-    name: "Hamse Turnvereniging",
+    defaultLocale: "nl-BE",
+    name: clubName,
     url: "https://www.hamseturnvereniging.be",
+  },
+  schemaOrg: {
+    identity: {
+      type: "Organization",
+      "@type": "SportsOrganization",
+      name: clubName,
+      logo: "/web-app-manifest-512x512.png",
+      email: "info@hamseturnvereniging.be",
+      areaServed: "Tessenderlo-Ham",
+      sameAs: [
+        "https://www.facebook.com/HamseTurnvereniging/",
+        "https://www.instagram.com/hamse_turnvereniging",
+        "https://www.gymfed.be/clubs/club/1406/hamse-turnvereniging",
+      ],
+    },
   },
   ui: {
     colorMode: false,

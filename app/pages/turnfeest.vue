@@ -14,6 +14,11 @@ import type { CheckboxGroupItem, FormErrorEvent, FormSubmitEvent } from "@nuxt/u
 import type { Toast } from "@nuxt/ui/runtime/composables/useToast.js";
 import { startOfDay, startOfToday } from "date-fns";
 
+useSeoMeta({
+  title: "Turnfeest Aladdin 2027 in Oostham",
+  description: "Op 20 maart 2027 brengen de turners Aladdin in sporthal Kristoffelheem. Bekijk de uren van het optreden en de generale repetitie en de inschrijfinfo voor leden.",
+});
+
 const showForm = computed(() => startOfToday() <= startOfDay(new Date("2026-12-20")));
 
 const locations = Object.entries(locationGroups).map(([location, names]) => ({

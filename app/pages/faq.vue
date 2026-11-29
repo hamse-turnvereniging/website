@@ -2,8 +2,9 @@
 import { ref } from "vue";
 import type { AccordionItem } from "@nuxt/ui";
 
-useHead({
-  title: "FAQ",
+useSeoMeta({
+  title: "Veelgestelde vragen over de turnclub",
+  description: "Vanaf welke leeftijd kan je starten met turnen? Is een proefles gratis? Vind antwoorden over groepen, lidgeld, sportkleding en de lessen in Oostham en Kwaadmechelen.",
 });
 
 const items = ref<AccordionItem[]>([]);

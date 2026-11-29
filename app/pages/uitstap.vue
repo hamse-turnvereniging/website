@@ -11,6 +11,11 @@ import type { FormErrorEvent, FormSubmitEvent, SelectItem } from "@nuxt/ui";
 import type { Toast } from "@nuxt/ui/runtime/composables/useToast.js";
 import { startOfDay, startOfToday } from "date-fns";
 
+useSeoMeta({
+  title: "Clubuitstap naar Trampolinepark Geel 2026",
+  description: "Bekijk het programma van de clubuitstap op 27 juni 2026 naar Trampolinepark Geel voor leden vanaf het eerste leerjaar, met vertrek aan het Kristoffelheem.",
+});
+
 const showForm = computed(() => startOfToday() <= startOfDay(new Date("2026-06-14")));
 
 const groupsList = computed(() => groups.map((value) => ({ label: value, value }) as SelectItem));

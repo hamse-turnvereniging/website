@@ -48,7 +48,12 @@
   </section>
 </template>
 
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+useSeoMeta({
+  title: "Lesgever BBB gezocht in Oostham",
+  description: "Geef op woensdagavond BBB aan volwassenen in sporthal Kristoffelheem in Oostham. Lees wie de Hamse Turnvereniging zoekt en hoe je je kandidaat stelt.",
+});
+</script>
 
 <style scoped>
 @reference "./../assets/css/main.css";

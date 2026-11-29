@@ -8,6 +8,11 @@ import type { FormErrorEvent, FormSubmitEvent, SelectItem } from "@nuxt/ui";
 import type { Toast } from "@nuxt/ui/runtime/composables/useToast.js";
 import { vMaska } from "maska/vue";
 
+useSeoMeta({
+  title: "Inschrijven voor de sportlessen",
+  description: "Wil je lid worden van de Hamse Turnvereniging? Kies je sportgroep en sporthal in Oostham of Kwaadmechelen en bekijk de inschrijvings- en betaalgegevens.",
+});
+
 const showForm = computed(() => isRegistrationFormVisible(new Date()));
 
 const { submitted, isSubmitting, submit, startAgain } = useFormSubmission();
