@@ -4,6 +4,12 @@ import { buildWafelsQrCode } from "#shared/utils/wafels-qr-code";
 import type { FormErrorEvent, FormSubmitEvent, SelectItem } from "@nuxt/ui";
 import type { Toast } from "@nuxt/ui/runtime/composables/useToast.js";
 import { startOfDay, startOfToday } from "date-fns";
+
+useSeoMeta({
+  title: "Wafelverkoop van oktober 2026",
+  description: "Met de wafelverkoop van oktober 2026 steunden leden en sympathisanten de Hamse Turnvereniging. Bekijk de drie soorten wafels van deze clubactie.",
+});
+
 const showForm = computed(() => startOfToday() >= startOfDay(new Date("2026-10-01")) && startOfToday() <= startOfDay(new Date("2026-10-31")));
 
 const { submitted, isSubmitting, submit, startAgain } = useFormSubmission();

@@ -1,3 +1,10 @@
+<script lang="ts" setup>
+useSeoMeta({
+  title: "Turnclub in Tessenderlo-Ham",
+  description: "Kom turnen bij de Hamse Turnvereniging in Oostham en Kwaadmechelen. Ontdek kleuterturnen, toestelturnen, trampoline en groepslessen. Je eerste les is gratis.",
+});
+</script>
+
 <!-- eslint-disable vue/no-multiple-template-root -->
 <template>
   <section id="banner">

@@ -10,6 +10,11 @@ import type { FormErrorEvent, FormSubmitEvent, SelectItem } from "@nuxt/ui";
 import type { Toast } from "@nuxt/ui/runtime/composables/useToast.js";
 import { startOfDay, startOfToday } from "date-fns";
 
+useSeoMeta({
+  title: "Paaskamp turnen 2026 in Oostham",
+  description: "Tijdens het paaskamp van 13 tot en met 15 april 2026 konden kinderen van het eerste tot het zesde leerjaar turnen in sporthal Kristoffelheem in Oostham.",
+});
+
 const showForm = computed(() => startOfToday() <= startOfDay(new Date("2026-04-12")));
 
 const schoolYearsList = computed(() =>

@@ -9,8 +9,12 @@ import "lightgallery/css/lightgallery.css";
 import "lightgallery/css/lg-thumbnail.css";
 import "lightgallery/css/lg-zoom.css";
 
+useSeoMeta({
+  title: "Fotoalbum van de turnclub",
+  description: "Bekijk foto's van de Hamse Turnvereniging en beleef de activiteiten van onze turnclub in Tessenderlo-Ham opnieuw.",
+});
+
 useHead({
-  title: "Foto's",
   // Applies to every request this document makes, including the <img> tags
   // lightGallery inserts dynamically — unlike setting `referrerPolicy` on
   // those elements after the fact, this can't lose the race against the
