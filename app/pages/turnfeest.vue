@@ -19,7 +19,7 @@ useSeoMeta({
   description: "Op 20 maart 2027 brengen de turners Aladdin in sporthal Kristoffelheem. Bekijk de uren van het optreden en de generale repetitie en de inschrijfinfo voor leden.",
 });
 
-const showForm = computed(() => startOfToday() <= startOfDay(new Date("2026-12-20")));
+const showForm = computed(() => startOfToday() <= startOfDay(new Date("2027-01-03")));
 
 const locations = Object.entries(locationGroups).map(([location, names]) => ({
   location,
@@ -146,7 +146,7 @@ async function onError(event: FormErrorEvent) {
         </ul>
       </div>
       <p>
-        Schrijf in tegen ten laatste <span class="font-semibold">20 december</span> en help ons om
+        Schrijf in tegen ten laatste <span class="font-semibold">zondag 3 januari</span> en help ons om
         samen een magisch avontuur tot leven te brengen! Inschrijven kan via het formulier
         hieronder.
       </p>
